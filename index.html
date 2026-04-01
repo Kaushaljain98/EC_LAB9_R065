@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ACO — TSP Solver Lab</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Playfair Display (elegant, scientific) + JetBrains Mono (data) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Decorative background blobs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <!-- ══ HEADER ══════════════════════════════════════════════ -->
+    <header class="hero">
+      <div class="hero-badge">🐜 Swarm Intelligence Lab</div>
+      <h1>Ant Colony<br/><em>Optimization</em></h1>
+      <p class="hero-sub">Travelling Salesman Problem · AS vs MMAS</p>
+    </header>
+
+    <!-- ══ MAIN CARD ════════════════════════════════════════════ -->
+    <main class="card">
+
+      <!-- ── Distance Matrix ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2>Distance Matrix</h2>
+        </div>
+        <p class="hint">
+          Enter an N×N matrix — comma-separated values, one row per line.<br/>
+          Pre-filled with the classic 4-city example.
+        </p>
+        <textarea id="matrixInput" rows="4" spellcheck="false">0, 2, 9, 10
+1, 0, 6, 4
+15, 7, 0, 8
+6, 3, 12, 0</textarea>
+        <div class="matrix-actions">
+          <button class="ghost-btn" onclick="loadSample(4)">4-City Sample</button>
+          <button class="ghost-btn" onclick="loadSample(5)">5-City Sample</button>
+          <button class="ghost-btn" onclick="clearMatrix()">Clear</button>
+        </div>
+      </section>
+
+      <!-- ── Parameters ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>Parameters</h2>
+        </div>
+
+        <div class="param-grid">
+          <div class="param-field">
+            <label for="numAnts">
+              Ants
+              <span class="label-hint">num_ants</span>
+            </label>
+            <input type="number" id="numAnts" value="10" min="1" max="200"/>
+          </div>
+          <div class="param-field">
+            <label for="iterations">
+              Iterations
+              <span class="label-hint">max_iter</span>
+            </label>
+            <input type="number" id="iterations" value="50" min="1" max="1000"/>
+          </div>
+          <div class="param-field">
+            <label for="alpha">
+              Alpha α
+              <span class="label-hint">pheromone weight</span>
+            </label>
+            <input type="number" id="alpha" value="1" step="0.1" min="0"/>
+          </div>
+          <div class="param-field">
+            <label for="beta">
+              Beta β
+              <span class="label-hint">heuristic weight</span>
+            </label>
+            <input type="number" id="beta" value="2" step="0.1" min="0"/>
+          </div>
+          <div class="param-field">
+            <label for="rho">
+              Rho ρ
+              <span class="label-hint">evaporation rate</span>
+            </label>
+            <input type="number" id="rho" value="0.5" step="0.01" min="0" max="1"/>
+          </div>
+          <div class="param-field">
+            <label for="Q">
+              Q
+              <span class="label-hint">pheromone deposit</span>
+            </label>
+            <input type="number" id="Q" value="1" step="0.1" min="0"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Action Buttons ── -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2>Run Algorithm</h2>
+        </div>
+
+        <div class="btn-row">
+          <!-- Run AS -->
+          <button class="run-btn btn-as" id="btnAS" onclick="runAS()">
+            <span class="btn-label">Run Ant System</span>
+            <span class="btn-sub">AS — all ants update</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <!-- Run MMAS -->
+          <button class="run-btn btn-mmas" id="btnMMAS" onclick="runMMAS()">
+            <span class="btn-label">Run Max-Min AS</span>
+            <span class="btn-sub">MMAS — best ant only</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <!-- Run Both -->
+          <button class="run-btn btn-both" id="btnBoth" onclick="runBoth()">
+            <span class="btn-label">Compare Both</span>
+            <span class="btn-sub">AS vs MMAS side-by-side</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── Results ── -->
+      <section class="section" id="resultsSection" hidden>
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2>Results</h2>
+        </div>
+
+        <!-- Error -->
+        <div class="error-box" id="errorBox" hidden>
+          <span>⚠</span>
+          <p id="errorMsg">An error occurred.</p>
+        </div>
+
+        <!-- Result cards container -->
+        <div class="results-grid" id="resultsGrid"></div>
+
+        <!-- Comparison banner (shown when both run) -->
+        <div class="compare-banner" id="compareBanner" hidden></div>
+      </section>
+
+    </main>
+
+    <!-- ══ FOOTER ════════════════════════════════════════════ -->
+    <footer class="footer">
+      ACO Lab · Ant System &amp; Max-Min Ant System · TSP Solver
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
